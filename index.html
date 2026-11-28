@@ -215,25 +215,34 @@ const RAW=[
 ["lsoia","Bevanda di soia",40,3.3,2.5,1.8,0.5,"Latticini e uova","vVlg"],
 ["kiwi","Kiwi",61,1.1,15,0.5,3,"Frutta e verdura","vVlg"],
 ["arancia","Arancia",47,0.9,12,0.1,2.4,"Frutta e verdura","vVlg"],
-["pera","Pera",57,0.4,15,0.1,3.1,"Frutta e verdura","vVlg"]
+["pera","Pera",57,0.4,15,0.1,3.1,"Frutta e verdura","vVlg"],
+["alette","Alette di pollo (porzione edibile)",215,18,0,16,0,"Carne e pesce","lgk"],
+["cosce","Cosce di pollo disossate (senza pelle)",125,19,0,5,0,"Carne e pesce","lgk"],
+["prosciutto","Prosciutto cotto magro",115,20,0.5,3.5,0,"Carne e pesce","lgk"],
+["arrosticini","Arrosticini di ovino",190,19,0,12,0,"Carne e pesce","lgk"],
+["peperoni","Peperoni",26,1,5,0.3,2,"Frutta e verdura","vVlg"],
+["melanzane","Melanzane",25,1,6,0.2,3,"Frutta e verdura","vVlgk"],
+["pesto","Pesto alla genovese",460,5,4,47,2,"Altro","gk"],
+["nutella","Crema spalmabile alla nocciola",540,6,57,31,3,"Altro","vg"],
+["ace","Succo ACE",40,0.5,9.5,0.1,0.3,"Frutta e verdura","vVlg"]
 ];
 const FM={};
 RAW.forEach(r=>{FM[r[0]]={id:r[0],n:r[1],k:r[2],p:r[3],c:r[4],f:r[5],fi:r[6],cat:r[7],fl:r[8]}});
 
 /* Gruppi di alternative: la sostituzione avviene sempre dentro lo stesso gruppo */
 const G={
-PL:["pollo","tacchino","merluzzo","manzo","tonno","albumi","seitan","tofu","tempeh"],
+PL:["pollo","tacchino","merluzzo","manzo","tonno","albumi","seitan","tofu","tempeh","cosce","maiale"],
 PB:["yogurt","ylf","fiocchi","albumi","ysoia","whey","pveg","uova"],
 CB:["avena","gallette","pane"],
 CM:["riso","pasta","patdolci","patate","pastagf"],
 CF:["riso","gallette","patate","patdolci"],
 F:["olio","mandorle","arachidi","avocado","noci"],
 FD:["olio","avocado","mandorle","noci"],
-PS:["yogurt","ylf","fiocchi","whey","bresaola","lupini","pveg","ysoia"],
+PS:["yogurt","ylf","fiocchi","whey","bresaola","lupini","pveg","ysoia","prosciutto"],
 CS:["fette","crackers","pane","gallette"],
 FS:["fsecca","arachidi","mandorle","noci","fondente"],
 V:["broccoli","zucchine","spinaci","insalata"],
-FR:["bosco","banana","mela","kiwi","arancia","pera"]
+FR:["bosco","banana","mela","kiwi","arancia","pera","ace"]
 };
 
 /* Pasti: s=[quota P, quota C, quota G], r=ruoli [ruolo, gruppo, grammi fissi], o=offset varietà */
@@ -251,8 +260,8 @@ const ORD={3:["col","pra","cen"],4:["col","pra","post","cen"],5:["col","pra","pr
 /* ---------- SCAMBI (stile coach): 1 carbo + 1 proteina + 1 grasso per pasto, quantità equivalenti ---------- */
 const EX=[
  {t:"Colazione",k:["col"],c:["cornflakes","avena","fette","pane","gallette"],p:["yogurt","fiocchi","albumi","whey","uova","pveg","ysoia"],f:["fondente","fsecca","arachidi","mandorle","noci"]},
- {t:"Pranzo / Cena",k:["pra","cen"],c:["pasta","riso","pane","cous","patate","patdolci"],p:["pollo","tonno","merluzzo","salmone","manzo","uova","tofu","seitan","legumi"],f:["olio"]},
- {t:"Spuntino",k:["spu"],c:["fette","crackers","pane","gallette"],p:["whey","yogurt","bresaola","lupini","pveg"],f:["fsecca","fondente","arachidi","mandorle","noci"]}
+ {t:"Pranzo / Cena",k:["pra","cen"],c:["pasta","riso","pane","cous","patate","patdolci"],p:["pollo","tonno","merluzzo","salmone","manzo","uova","tofu","seitan","legumi","cosce","maiale"],f:["olio"]},
+ {t:"Spuntino",k:["spu"],c:["fette","crackers","pane","gallette"],p:["whey","yogurt","bresaola","lupini","pveg","prosciutto"],f:["fsecca","fondente","arachidi","mandorle","noci"]}
 ];
 
 /* ---------- RICETTE ----------
@@ -320,6 +329,23 @@ const RR=[
 ["ysoiagal","Yogurt di soia con gallette e frutti di bosco","Yogurt di soia proteico, gallette di riso e frutti di bosco; vegano, senza lattosio e senza glutine.",["col","spu"],[["P","ysoia"],["C","gallette"],["X","bosco",100]]],
 ["sersoia","Yogurt di soia, noci e cacao","Yogurt di soia proteico con noci e cacao amaro prima di dormire; vegano.",["ser","spu"],[["P","ysoia"],["F","noci"],["X","cacao",5]]],
 ["serlf","Yogurt senza lattosio e frutta secca","Yogurt greco senza lattosio con frutta secca e cacao amaro in superficie.",["ser","spu"],[["P","ylf"],["F","fsecca"],["X","cacao",5]]],
+["alette","Alette di pollo croccanti","Alette condite con paprika affumicata, aglio e pepe, cotte in airfryer o forno fino a doratura.",["pra","cen"],[["P","alette"]]],
+["cosce","Cosce di pollo disossate alle erbe e limone","Cosce insaporite con rosmarino, limone e aglio, al forno o in padella: più succose del petto.",["pra","cen"],[["P","cosce"]]],
+["cordonp","Cordon bleu fit di pollo","Fette di petto con prosciutto cotto e formaggio light, passate nell’albume e nel pangrattato; airfryer.",["pra","cen"],[["P","pollo"],["X","prosciutto",30],["X","formaggio",25],["X","albumi",30],["X","pangrattato",20]]],
+["cordont","Cordon bleu fit di tacchino","Fette di tacchino farcite con prosciutto cotto e formaggio light, panate leggere e cotte in airfryer.",["pra","cen"],[["P","tacchino"],["X","prosciutto",30],["X","formaggio",25],["X","albumi",30],["X","pangrattato",20]]],
+["merlimp","Merluzzo impanato al forno","Merluzzo nell’albume e in una panatura di pangrattato, prezzemolo e aglio; airfryer o forno.",["pra","cen"],[["P","merluzzo"],["X","albumi",30],["X","pangrattato",25]]],
+["spiedsuino","Spiedini di suino e peperoni","Bocconcini di lonza alternati a peperoni; piastra, airfryer o forno.",["pra","cen"],[["P","maiale"],["V","peperoni",150]]],
+["arrost","Arrosticini alla piastra","Classici spiedini di ovino cotti alla piastra o in airfryer: tanto sapore, comodi da porzionare.",["pra","cen"],[["P","arrosticini"]]],
+["polpcarne","Polpette di manzo al sugo light","Macinato magro con albume, grana e pangrattato, cotto nella passata o in airfryer.",["pra","cen"],[["P","manzo"],["X","albumi",40],["X","grana",8],["X","pangrattato",20],["X","passata",100]]],
+["panprosc","Panino con prosciutto cotto","Pane integrale e prosciutto cotto magro: zero preparazione, proteine veloci.",["col","spu","pre"],[["C","pane"],["P","prosciutto"]]],
+["pestotonno","Pasta al pesto e tonno","Pasta con pesto alla genovese e tonno al naturale sgocciolato; piatto unico per il meal prep.",["pra","cen"],[["P","tonno"],["C","pasta"],["X","pesto",20]]],
+["pestosalm","Pasta al pesto e salmone","Pasta con pesto e salmone cotto a cubetti: più grassi, ottima nei giorni a calorie alte.",["pra","cen"],[["P","salmone"],["C","pasta"],["X","pesto",20]]],
+["chipsmel","Chips di melanzane parmigiana style","Rondelle di melanzane in albume e pangrattato integrale con grana; airfryer.",["pra","cen"],[["V","melanzane",250],["X","albumi",30],["X","pangrattato",15],["X","grana",8]]],
+["bombette","Bombette pugliesi light","Involtini di lonza farciti con formaggio light, prezzemolo e pepe; forno, airfryer o brace.",["pra","cen"],[["P","maiale"],["X","formaggio",30]]],
+["budinocacao","Budino al cioccolato proteico","Cacao amaro, whey e latte scremato lasciati rassodare in frigo; dolce e proteico.",["col","spu","ser"],[["P","whey"],["X","cacao",12],["X","latte",200]]],
+["budinoveg","Budino al cioccolato vegano","Cacao amaro, proteine vegetali e bevanda di soia, in frigo per un’ora.",["col","spu","ser"],[["P","pveg"],["X","cacao",12],["X","lsoia",200]]],
+["pannutella","Pane e crema alla nocciola","Pane con crema spalmabile alla nocciola dosata: lo sfizio programmato che rende il piano sostenibile.",["col","spu"],[["C","pane"],["X","nutella",25]]],
+["aceyog","Yogurt greco, fette biscottate e succo ACE","Yogurt greco con fette biscottate integrali e un bicchiere di succo ACE per carboidrati liquidi e vitamine.",["col","spu"],[["P","yogurt"],["C","fette"],["X","ace",200]]],
 ["friedrice","Egg fried rice proteico","Riso basmati raffreddato saltato con albumi, piselli, soia e tacchino avanzato.",["pra","cen"],[["P","tacchino"],["C","riso"],["X","albumi",80],["X","piselli",50]]]
 ];
 const RECS=RR.map(r=>({id:r[0],n:r[1],d:r[2],s:r[3],it:r[4]}));
